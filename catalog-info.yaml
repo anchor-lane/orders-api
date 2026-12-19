@@ -1,0 +1,36 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: orders-api
+  description: "Order management API"
+  annotations:
+    github.com/project-slug: dev-forge-tiger/orders-api
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/kubernetes-id: orders-api
+    argocd/app-name: orders-api-dev
+    grafana/dashboard-selector: "tags @> 'orders-api'"
+  tags: [nodejs, typescript, nestjs]
+  links:
+    - url: https://orders-api.dev.forge.localtest.me/docs
+      title: API docs (dev)
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:platform
+  system: forge
+  providesApis: [orders-api-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: orders-api-api
+  description: HTTP API of orders-api.
+  annotations:
+    github.com/project-slug: dev-forge-tiger/orders-api
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: group:platform
+  system: forge
+  definition:
+    $text: ./openapi.json

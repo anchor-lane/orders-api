@@ -1,0 +1,6 @@
+site_name: orders-api
+site_description: "Order management API"
+nav:
+  - Overview: index.md
+plugins:
+  - techdocs-core
