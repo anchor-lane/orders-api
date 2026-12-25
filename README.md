@@ -43,8 +43,8 @@ init container runs `prisma migrate deploy` before the new version starts.
 ## Deploy
 
 Push to `main`. The CI workflow (`.github/workflows/ci.yml`, the platform's reusable pipeline)
-lints, tests, builds and scans the image, pushes it to `ghcr.io/dev-forge-tiger/orders-api`
-and bumps `image.tag` in `dev-forge-tiger/forge-gitops` (`dev/orders-api/values.yaml`).
+lints, tests, builds and scans the image, pushes it to `ghcr.io/anchor-lane/orders-api`
+and bumps `image.tag` in `anchor-lane/forge-gitops` (`dev/orders-api/values.yaml`).
 Argo CD then syncs the Helm chart in `charts/orders-api/` to namespace `platform-dev`:
 <https://orders-api.dev.forge.localtest.me>.
 
