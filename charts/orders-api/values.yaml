@@ -1,9 +1,9 @@
-# Defaults for orders-api. The GitOps repo (dev-forge-tiger/forge-gitops,
+# Defaults for orders-api. The GitOps repo (anchor-lane/forge-gitops,
 # <env>/orders-api/values.yaml) overrides image.tag, ingress.host, oidc and database
 # per environment; see the service contract, "Helm chart values".
 
 image:
-  repository: ghcr.io/dev-forge-tiger/orders-api
+  repository: ghcr.io/anchor-lane/orders-api
   tag: ""                 # git SHA, set by CI in the GitOps repo; defaults to appVersion
   pullPolicy: IfNotPresent
 
