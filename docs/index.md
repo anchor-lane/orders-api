@@ -2,8 +2,8 @@
 
 Order management API
 
-Created from the Forge `nestjs-service` golden path. Owned by `platform`, part of the
-`forge` system.
+Created from the Anchorlane `nestjs-service` golden path. Owned by `platform`, part of the
+`anchor` system.
 
 ## Endpoints
 
@@ -18,7 +18,7 @@ Created from the Forge `nestjs-service` golden path. Owned by `platform`, part o
 
 ## Authentication
 
-Send a Keycloak access token from realm `forge` as `Authorization: Bearer <token>`. The service
+Send a Keycloak access token from realm `anchor` as `Authorization: Bearer <token>`. The service
 checks the signature against the realm JWKS, the issuer, the expiry, and that the token was
 issued for client `orders-api` (`aud` contains it, or `azp` equals it).
 
@@ -29,7 +29,7 @@ Keycloak default) and `realm_access.roles` (realm roles).
 
 | Environment | URL | Namespace |
 |---|---|---|
-| dev | <https://orders-api.dev.forge.localtest.me> | `platform-dev` |
+| dev | <https://orders-api.dev.anchor.localtest.me> | `platform-dev` |
 
 Deployments are driven by Argo CD from `anchor-lane/gitops` (`dev/orders-api/`).
 CI writes the image tag there after every build on `main`.
