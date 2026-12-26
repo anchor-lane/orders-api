@@ -2,7 +2,7 @@
 
 Order management API
 
-A NestJS 12 service on Node.js 22 and PostgreSQL, created from the Forge `nestjs-service` golden path.
+A NestJS 12 service on Node.js 22 and PostgreSQL, created from the Anchorlane `nestjs-service` golden path.
 Owner: `platform`. Docs: TechDocs in the portal (`docs/`).
 
 ## Run locally
@@ -14,7 +14,7 @@ Needs Node.js 22.12+, corepack and a PostgreSQL you can reach (e.g. `podman run 
 corepack enable
 pnpm install                 # also generates the Prisma client
 export DATABASE_URL=postgresql://postgres:dev@localhost:5432/postgres
-export OIDC_ISSUER_URL=https://keycloak.forge.localtest.me/realms/forge
+export OIDC_ISSUER_URL=https://keycloak.anchor.localtest.me/realms/anchor
 export OIDC_AUDIENCE=orders-api
 pnpm exec prisma migrate deploy
 pnpm dev                     # nest start --watch on :8080
@@ -46,7 +46,7 @@ Push to `main`. The CI workflow (`.github/workflows/ci.yml`, the platform's reus
 lints, tests, builds and scans the image, pushes it to `ghcr.io/anchor-lane/orders-api`
 and bumps `image.tag` in `anchor-lane/gitops` (`dev/orders-api/values.yaml`).
 Argo CD then syncs the Helm chart in `charts/orders-api/` to namespace `platform-dev`:
-<https://orders-api.dev.forge.localtest.me>.
+<https://orders-api.dev.anchor.localtest.me>.
 
 ## Layout
 
@@ -63,5 +63,5 @@ Argo CD then syncs the Helm chart in `charts/orders-api/` to namespace `platform
 | `charts/orders-api/` | Helm chart: Deployment, Service, Ingress, HPA, ServiceMonitor, CloudNativePG cluster |
 | `test/` | Vitest + Supertest |
 
-The service follows the Forge service contract (ports, probes, metrics, auth, labels); keep
+The service follows the Anchorlane service contract (ports, probes, metrics, auth, labels); keep
 those parts as they are so the platform's dashboards, probes and SSO keep working.
